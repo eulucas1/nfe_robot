@@ -1,0 +1,12 @@
+app:
+  name: nfe_robot
+  env: prod
+
+gcp:
+  project_id: ${GCP_PROJECT_ID}
+  location: ${GCP_LOCATION}
+  gcs_bucket: ${GCS_BUCKET}
+  bq_dataset: ${BQ_DATASET}
+
+logging:
+  level: ${LOG_LEVEL}
