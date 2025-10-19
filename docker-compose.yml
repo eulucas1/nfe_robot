@@ -1,0 +1,49 @@
+services:
+  gcs-emulator:
+    image: fsouza/fake-gcs-server:latest
+    command: ["-scheme","http","-backend","memory","-port","4443"]
+    ports:
+      - "9090:4443"
+    restart: unless-stopped
+
+  publisher:
+    build: .
+    depends_on:
+      - gcs-emulator
+    environment:
+      STORAGE_EMULATOR_HOST: http://gcs-emulator:4443
+      GCP_PROJECT_ID: nfe-robot
+      GCS_BUCKET_RAW: nfe-robot-raw-local
+      WATCH_DIR: /data/inbox
+      QUEUE_DB: /data/queue/local_queue.db
+      QUEUE_TOPIC: invoices
+    command: ["python", "scripts/queue_publisher.py"]
+    volumes:
+      - ./inbox:/data/inbox
+      - ./queue_data:/data/queue
+    restart: unless-stopped
+
+  worker:
+    build: .
+    depends_on:
+      - gcs-emulator
+    environment:
+      STORAGE_EMULATOR_HOST: http://gcs-emulator:4443
+      GCP_PROJECT_ID: nfe-robot
+      GCS_BUCKET_RAW: nfe-robot-raw-local
+      PROCESSED_DIR: /data/processed
+      OUT_DIR: /data/outbox
+      BQ_DUCKDB_PATH: /data/local_warehouse/nfe_robot.duckdb
+      BQ_DATASET: nfe_robot
+      BQ_TABLE: invoices
+      QUEUE_DB: /data/queue/local_queue.db
+      QUEUE_MAX_ATTEMPTS: "5"
+      QUEUE_BACKOFF_BASE: "5"
+    command: ["python", "scripts/queue_worker.py"]
+    volumes:
+      - ./inbox:/data/inbox:ro
+      - ./processed:/data/processed
+      - ./outbox:/data/outbox
+      - ./local_warehouse:/data/local_warehouse
+      - ./queue_data:/data/queue
+    restart: unless-stopped

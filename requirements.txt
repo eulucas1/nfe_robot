@@ -33,3 +33,17 @@ pytest>=8.0,<9.0
 black>=24.3,<25.0
 isort>=5.13,<6.0
 flake8>=7.0,<8.0
+
+duckdb
+pyarrow
+
+pandas
+openpyxl
+Pillow
+pytesseract
+pdfplumber
+google-cloud-storage
+watchdog
+duckdb
+pyarrow
+python-dotenv

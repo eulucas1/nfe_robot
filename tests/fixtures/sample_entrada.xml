@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NFe xmlns="http://www.portalfiscal.inf.br/nfe">
+  <infNFe versao="4.00" Id="NFe35190712345678000123550010000000022999999999">
+    <ide>
+      <cUF>35</cUF><natOp>COMPRA</natOp><mod>55</mod><serie>2</serie><nNF>54321</nNF>
+      <dhEmi>2025-10-19T12:00:00-03:00</dhEmi><tpNF>0</tpNF><idDest>1</idDest>
+    </ide>
+    <emit><CNPJ>99887766000100</CNPJ><xNome>FORNECEDOR XYZ</xNome><IE>1234567</IE><CRT>3</CRT>
+      <enderEmit><UF>SP</UF><xMun>Guarulhos</xMun></enderEmit></emit>
+    <dest><CNPJ>12345678000123</CNPJ><xNome>ACME LTDA</xNome><indIEDest>1</indIEDest><IE>1234567890</IE>
+      <enderDest><UF>SP</UF><xMun>Sao Paulo</xMun></enderDest></dest>
+    <det nItem="1">
+      <prod><cProd>ABC</cProd><xProd>Produto B</xProd><CFOP>1102</CFOP><NCM>87654321</NCM><qCom>2.0000</qCom><vUnCom>100.0000</vUnCom><vProd>200.00</vProd></prod>
+      <imposto><ICMS><ICMS60><orig>0</orig><CST>60</CST><vBC>0.00</vBC><vICMS>0.00</vICMS><vBCST>200.00</vBCST><vICMSST>42.00</vICMSST></ICMS60></ICMS></imposto>
+    </det>
+    <total><ICMSTot><vProd>200.00</vProd><vST>42.00</vST><vNF>242.00</vNF></ICMSTot></total>
+  </infNFe>
+</NFe>

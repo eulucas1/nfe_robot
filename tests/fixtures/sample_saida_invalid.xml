@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc versao="4.00" xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe versao="4.00" Id="NFe35190712345678000123550010000000011999999999">
+      <ide>
+        <cUF>35</cUF><natOp>VENDA</natOp><mod>55</mod><serie>1</serie><nNF>12345</nNF>
+        <dhEmi>2025-10-18T12:00:00-03:00</dhEmi><tpNF>1</tpNF><idDest>1</idDest>
+      </ide>
+      <emit><CNPJ>12345678000123</CNPJ><xNome>ACME LTDA</xNome><IE>1234567890</IE><CRT>1</CRT>
+        <enderEmit><UF>SP</UF><xMun>Sao Paulo</xMun></enderEmit></emit>
+      <dest><CNPJ>11222333000199</CNPJ><xNome>CLIENTE TESTE SA</xNome><indIEDest>1</indIEDest><IE>1122233344</IE>
+        <enderDest><UF>SP</UF><xMun>Campinas</xMun></enderDest></dest>
+      <det nItem="1">
+        <prod><cProd>001</cProd><xProd>Produto A</xProd><CFOP>5102</CFOP><NCM>12345678</NCM><qCom>10.0000</qCom><vUnCom>5.0000</vUnCom><vProd>50.00</vProd></prod>
+        <imposto>
+          <ICMS><ICMS00><orig>0</orig><CST>00</CST><vBC>50.00</vBC><pICMS>18.00</pICMS><vICMS>9.00</vICMS></ICMS00></ICMS>
+          <PIS><PISAliq><pPIS>1.65</pPIS><vPIS>0.83</vPIS></PISAliq></PIS>
+          <COFINS><COFINSAliq><pCOFINS>7.60</pCOFINS><vCOFINS>3.80</vCOFINS></COFINSAliq></COFINS>
+        </imposto>
+      </det>
+      <total><ICMSTot><vProd>50.00</vProd><vNF>59.83</vNF></ICMSTot></total>
+    </infNFe>
+  </NFe>
+</nfeProc>
